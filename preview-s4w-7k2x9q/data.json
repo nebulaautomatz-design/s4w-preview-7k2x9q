@@ -1,0 +1,695 @@
+{
+ "_readme": "TODOS los nombres, proveedores y precios de este archivo son datos de ejemplo inventados para el prototipo de Spain4Weddings. Edita los precios aquí y la página recalcula todo en el navegador. Importes en euros. Un precio vacío (null o ausente) se muestra como 'Bajo consulta' y no suma al total. Para añadir una foto a cualquier tarjeta basta con poner su ruta en 'image' (por ejemplo assets/fotos/destino-mallorca.jpg); si el archivo no existe, la tarjeta muestra su degradado.",
+ "limits": {
+  "minGuests": 20,
+  "maxGuests": 300,
+  "step": 5,
+  "defaultGuests": 120
+ },
+ "defaults": {
+  "date": "2027-09-11",
+  "format": "weekend"
+ },
+ "weekend": {
+  "label": "Fin de semana de 3 días",
+  "defaultCost": 3200,
+  "days": "Vie bienvenida · Sáb boda · Dom despedida"
+ },
+ "coordination": {
+  "label": "Planificación y coordinación",
+  "rate": 0.1,
+  "roundTo": 100
+ },
+ "providers": {
+  "mediterranean-catering": {
+   "name": "Mediterranean Catering"
+  },
+  "luz-eventos": {
+   "name": "Luz Eventos"
+  },
+  "sonido-norte": {
+   "name": "Sonido Norte"
+  },
+  "escena-demo": {
+   "name": "Escena Demo Artists"
+  },
+  "atelier-demo": {
+   "name": "Atelier Demo Decor"
+  },
+  "lente-demo": {
+   "name": "Lente Demo Studio"
+  }
+ },
+ "destinations": [
+  {
+   "id": "mallorca",
+   "name": "Mallorca",
+   "tagline": "Fincas, vistas al mar y ceremonias al atardecer.",
+   "from": 18000,
+   "tone": [
+    "#e8c9a0",
+    "#7aa3b5"
+   ],
+   "venues": [
+    {
+     "id": "mal-finca",
+     "name": "Finca Demo",
+     "desc": "Finca restaurada entre olivos.",
+     "capacity": {
+      "min": 20,
+      "max": 90
+     },
+     "fee": 5400,
+     "onsiteRoomsPerNight": 1300,
+     "tone": [
+      "#dccfa8",
+      "#a49a63"
+     ],
+     "image": "assets/fotos/espacio-mal-finca.jpg"
+    },
+    {
+     "id": "mal-monestir",
+     "name": "Monestir Demo",
+     "desc": "Claustro en lo alto de una colina con patio a la luz de las velas.",
+     "capacity": {
+      "min": 40,
+      "max": 140
+     },
+     "fee": 7200,
+     "weekendExtra": 3600,
+     "onsiteRoomsPerNight": null,
+     "tone": [
+      "#e3d3bd",
+      "#a98763"
+     ],
+     "image": "assets/fotos/espacio-mal-monestir.jpg"
+    },
+    {
+     "id": "mal-cap",
+     "name": "Cap Demo",
+     "desc": "Terraza sobre el acantilado, justo encima del Mediterráneo.",
+     "capacity": {
+      "min": 80,
+      "max": 220
+     },
+     "fee": 9500,
+     "weekendExtra": 4200,
+     "onsiteRoomsPerNight": 1800,
+     "tone": [
+      "#cfe0e6",
+      "#5f8fa8"
+     ],
+     "image": "assets/fotos/espacio-mal-cap.jpg"
+    }
+   ],
+   "image": "assets/fotos/destino-mallorca.jpg"
+  },
+  {
+   "id": "costa-brava",
+   "name": "Barcelona & Costa Brava",
+   "tagline": "Masías, calas y estilo de ciudad.",
+   "from": 16000,
+   "tone": [
+    "#d9b99b",
+    "#8b6b55"
+   ],
+   "venues": [
+    {
+     "id": "cb-masia",
+     "name": "Masia Demo",
+     "desc": "Masía de piedra con jardines, hasta 150 invitados.",
+     "capacity": {
+      "min": 20,
+      "max": 150
+     },
+     "fee": 4200,
+     "onsiteRoomsPerNight": 900,
+     "tone": [
+      "#d9c3a5",
+      "#a98763"
+     ],
+     "image": "assets/fotos/espacio-cb-masia.jpg"
+    },
+    {
+     "id": "cb-castell",
+     "name": "Castell Demo",
+     "desc": "Terraza de castillo con vistas al mar, hasta 120 invitados.",
+     "capacity": {
+      "min": 20,
+      "max": 120
+     },
+     "fee": 6800,
+     "onsiteRoomsPerNight": 1100,
+     "blockedDates": [
+      "2027-06-19",
+      "2027-07-10"
+     ],
+     "tone": [
+      "#c8d4c0",
+      "#8aa383"
+     ],
+     "image": "assets/fotos/espacio-cb-castell.jpg"
+    },
+    {
+     "id": "cb-cala",
+     "name": "Cala Demo",
+     "desc": "Beach club de estilo relajado, hasta 200 invitados.",
+     "capacity": {
+      "min": 40,
+      "max": 200
+     },
+     "fee": 5500,
+     "onsiteRoomsPerNight": null,
+     "tone": [
+      "#cfe0e6",
+      "#6f9bb0"
+     ],
+     "image": "assets/fotos/espacio-cb-cala.jpg"
+    }
+   ],
+   "image": "assets/fotos/destino-costa-brava.jpg"
+  },
+  {
+   "id": "andalucia",
+   "name": "Andalucía",
+   "tagline": "Cortijos, patios y noches de flamenco.",
+   "from": 15000,
+   "tone": [
+    "#f1d9a7",
+    "#c0714f"
+   ],
+   "venues": [
+    {
+     "id": "and-cortijo",
+     "name": "Cortijo Demo",
+     "desc": "Cortijo encalado entre naranjos.",
+     "capacity": {
+      "min": 20,
+      "max": 130
+     },
+     "fee": 4800,
+     "onsiteRoomsPerNight": 1000,
+     "tone": [
+      "#f1e2c4",
+      "#d29c6e"
+     ],
+     "image": "assets/fotos/espacio-and-cortijo.jpg"
+    },
+    {
+     "id": "and-patio",
+     "name": "Patio Demo",
+     "desc": "Patio andalusí íntimo con fuentes.",
+     "capacity": {
+      "min": 20,
+      "max": 80
+     },
+     "fee": 3900,
+     "onsiteRoomsPerNight": null,
+     "tone": [
+      "#ecd3b0",
+      "#b8704f"
+     ],
+     "image": "assets/fotos/espacio-and-patio.jpg"
+    },
+    {
+     "id": "and-hacienda",
+     "name": "Hacienda Demo",
+     "desc": "Gran hacienda con jardines, hasta 250 invitados.",
+     "capacity": {
+      "min": 100,
+      "max": 250
+     },
+     "fee": 8600,
+     "weekendExtra": 3900,
+     "onsiteRoomsPerNight": 2100,
+     "tone": [
+      "#e9cfa0",
+      "#9c5b3d"
+     ],
+     "image": "assets/fotos/espacio-and-hacienda.jpg"
+    }
+   ],
+   "image": "assets/fotos/destino-andalucia.jpg"
+  },
+  {
+   "id": "ibiza",
+   "name": "Ibiza",
+   "tagline": "Terrazas al atardecer y villas blancas.",
+   "from": 19000,
+   "tone": [
+    "#f3d6c4",
+    "#d98a68"
+   ],
+   "venues": [
+    {
+     "id": "ibz-can",
+     "name": "Can Demo",
+     "desc": "Finca en la ladera con vistas a las salinas.",
+     "capacity": {
+      "min": 20,
+      "max": 100
+     },
+     "fee": 6100,
+     "onsiteRoomsPerNight": 1500,
+     "tone": [
+      "#f0dccb",
+      "#c98f6f"
+     ],
+     "image": "assets/fotos/espacio-ibz-can.jpg"
+    },
+    {
+     "id": "ibz-sunset",
+     "name": "Sunset Demo",
+     "desc": "Beach club frente al atardecer, hasta 180 invitados.",
+     "capacity": {
+      "min": 60,
+      "max": 180
+     },
+     "fee": 8900,
+     "weekendExtra": 4000,
+     "onsiteRoomsPerNight": null,
+     "tone": [
+      "#f6cfae",
+      "#d0786a"
+     ],
+     "image": "assets/fotos/espacio-ibz-sunset.jpg"
+    },
+    {
+     "id": "ibz-villa",
+     "name": "Villa Demo",
+     "desc": "Villa blanca privada con piscina, hasta 60 invitados.",
+     "capacity": {
+      "min": 20,
+      "max": 60
+     },
+     "fee": 5200,
+     "onsiteRoomsPerNight": 2200,
+     "tone": [
+      "#ece6dc",
+      "#b9a58f"
+     ],
+     "image": "assets/fotos/espacio-ibz-villa.jpg"
+    }
+   ],
+   "image": "assets/fotos/destino-ibiza.jpg"
+  },
+  {
+   "id": "valencia",
+   "name": "Valencia",
+   "tagline": "Naranjos, palacios y luz mediterránea.",
+   "from": 14000,
+   "tone": [
+    "#e9dcb5",
+    "#9db38c"
+   ],
+   "venues": [
+    {
+     "id": "val-alqueria",
+     "name": "Alquería Demo",
+     "desc": "Alquería tradicional entre naranjos.",
+     "capacity": {
+      "min": 20,
+      "max": 160
+     },
+     "fee": 4400,
+     "onsiteRoomsPerNight": 950,
+     "tone": [
+      "#e8dcb4",
+      "#a3b585"
+     ],
+     "image": "assets/fotos/espacio-val-alqueria.jpg"
+    },
+    {
+     "id": "val-palau",
+     "name": "Palau Demo",
+     "desc": "Palacio histórico con gran salón de baile.",
+     "capacity": {
+      "min": 60,
+      "max": 220
+     },
+     "fee": 7800,
+     "weekendExtra": 3500,
+     "onsiteRoomsPerNight": null,
+     "tone": [
+      "#e4d6c0",
+      "#a58a6a"
+     ],
+     "image": "assets/fotos/espacio-val-palau.jpg"
+    },
+    {
+     "id": "val-playa",
+     "name": "Playa Demo",
+     "desc": "Pabellón frente al mar, hasta 120 invitados.",
+     "capacity": {
+      "min": 20,
+      "max": 120
+     },
+     "fee": 5100,
+     "onsiteRoomsPerNight": 1200,
+     "tone": [
+      "#d3e4e2",
+      "#74a8a8"
+     ],
+     "image": "assets/fotos/espacio-val-playa.jpg"
+    }
+   ],
+   "image": "assets/fotos/destino-valencia.jpg"
+  }
+ ],
+ "accommodation": {
+  "guestShare": 0.6,
+  "guestShareNote": "Estimación basada en que el 60% de tus invitados necesita habitación.",
+  "options": [
+   {
+    "id": "none",
+    "name": "Sin alojamiento",
+    "desc": "Tus invitados reservan su propio alojamiento.",
+    "tone": [
+     "#efe3d6",
+     "#d9c3a5"
+    ],
+    "image": "assets/fotos/alojamiento-ninguno.jpg",
+    "pos": "50% 35%"
+   },
+   {
+    "id": "venue",
+    "type": "venueRooms",
+    "name": "Solo en el espacio",
+    "desc": "Habitaciones en el propio espacio para el cortejo. El precio depende del espacio.",
+    "image": "assets/bungalow.jpg"
+   },
+   {
+    "id": "hotel",
+    "type": "hotelTransport",
+    "name": "Espacio + hotel cercano con transporte",
+    "desc": "Habitaciones de hotel para tus invitados, con traslados al espacio.",
+    "perGuestPerNight": 85,
+    "transportPerDay": 450,
+    "image": "assets/trolley.jpg",
+    "pos": "50% 60%"
+   }
+  ]
+ },
+ "categories": [
+  {
+   "id": "food",
+   "name": "Comida",
+   "provider": "mediterranean-catering",
+   "packs": [
+    {
+     "id": "food-3course",
+     "name": "Menú de 3 platos",
+     "desc": "Entrante, principal y postre, servidos en mesa.",
+     "perGuest": 90,
+     "image": "assets/steak.jpg",
+     "pos": "50% 60%"
+    },
+    {
+     "id": "food-cocktail",
+     "name": "Cóctel + cena",
+     "desc": "Canapés y bebidas al atardecer, y después cena sentados.",
+     "perGuest": 125,
+     "image": "assets/caprese.jpg",
+     "pos": "50% 50%"
+    },
+    {
+     "id": "food-regional",
+     "name": "Banquete regional",
+     "desc": "Mesas compartidas con lo mejor de la cocina local.",
+     "perGuest": 145,
+     "tone": [
+      "#e6c9a0",
+      "#b07a4a"
+     ],
+     "image": "assets/fotos/comida-banquete-regional.jpg",
+     "pos": "50% 45%"
+    }
+   ]
+  },
+  {
+   "id": "lighting",
+   "name": "Iluminación",
+   "provider": "luz-eventos",
+   "packs": [
+    {
+     "id": "light-essential",
+     "name": "Esencial",
+     "desc": "Guirnaldas de luz cálida sobre la cena.",
+     "price": 650,
+     "tone": [
+      "#f1dfb8",
+      "#d9b46a"
+     ],
+     "image": "assets/fotos/iluminacion-esencial.jpg"
+    },
+    {
+     "id": "light-romantic",
+     "name": "Romántico",
+     "desc": "Esencial + iluminación de ceremonia y pista de baile.",
+     "price": 1400,
+     "tone": [
+      "#e8c9b0",
+      "#b9825a"
+     ],
+     "image": "assets/fotos/iluminacion-romantica.jpg"
+    },
+    {
+     "id": "light-spectacle",
+     "name": "Espectáculo",
+     "desc": "Romántico + focos, efectos y pantalla de fondo.",
+     "price": 2600,
+     "tone": [
+      "#5b4b6b",
+      "#2b2236"
+     ],
+     "image": "assets/fotos/iluminacion-espectaculo.jpg"
+    }
+   ]
+  },
+  {
+   "id": "sound",
+   "name": "Sonido",
+   "provider": "sonido-norte",
+   "packs": [
+    {
+     "id": "sound-dj",
+     "name": "DJ",
+     "desc": "Sesión de DJ desde la cena hasta la madrugada, equipo de sonido incluido.",
+     "price": 1200,
+     "tone": [
+      "#cfc3d8",
+      "#6b5a85"
+     ],
+     "image": "assets/fotos/sonido-dj.jpg"
+    },
+    {
+     "id": "sound-band",
+     "name": "Banda en directo",
+     "desc": "Banda de cuatro músicos, del aperitivo a la pista de baile.",
+     "price": 2800,
+     "tone": [
+      "#d8c3b8",
+      "#85625a"
+     ],
+     "image": "assets/fotos/sonido-banda.jpg"
+    },
+    {
+     "id": "sound-both",
+     "name": "DJ + banda en directo",
+     "desc": "La banda abre la noche y el DJ la lleva hasta el cierre.",
+     "price": 3600,
+     "tone": [
+      "#bfc9d8",
+      "#4a5a85"
+     ],
+     "image": "assets/fotos/sonido-dj-banda.jpg"
+    }
+   ]
+  },
+  {
+   "id": "entertainment",
+   "name": "Animación",
+   "provider": "escena-demo",
+   "packs": [
+    {
+     "id": "ent-sax",
+     "name": "Saxofonista en directo",
+     "desc": "Saxo en directo para el aperitivo y la fiesta.",
+     "price": 700,
+     "tone": [
+      "#f0d9a8",
+      "#c48a3c"
+     ],
+     "image": "assets/fotos/animacion-saxofon.jpg",
+     "pos": "50% 25%"
+    },
+    {
+     "id": "ent-flamenco",
+     "name": "Noche flamenca",
+     "desc": "Espectáculo de 30 minutos con guitarra, cante y baile.",
+     "price": 1800,
+     "tone": [
+      "#e9b49f",
+      "#a8402f"
+     ],
+     "image": "assets/fotos/animacion-flamenco.jpg"
+    },
+    {
+     "id": "ent-fireworks",
+     "name": "Fuegos artificiales",
+     "desc": "Espectáculo pirotécnico de diez minutos sobre el espacio.",
+     "price": 2200,
+     "tone": [
+      "#3b3d63",
+      "#161830"
+     ],
+     "image": "assets/fotos/animacion-fuegos.jpg"
+    }
+   ]
+  },
+  {
+   "id": "decoration",
+   "name": "Decoración",
+   "provider": "atelier-demo",
+   "styles": [
+    {
+     "id": "jungle",
+     "name": "Selvático",
+     "desc": "Vegetación frondosa, ratán y tonos verdes.",
+     "image": "assets/jungle.jpg",
+     "tone": [
+      "#cfe0b8",
+      "#4f7a46"
+     ],
+     "packs": [
+      {
+       "id": "deco-jungle-1",
+       "name": "Esencial",
+       "desc": "Vegetación en las mesas y un arco de entrada.",
+       "price": 1800
+      },
+      {
+       "id": "deco-jungle-2",
+       "name": "Signature",
+       "desc": "Vegetación colgante, luces de ratán y un pasillo frondoso.",
+       "price": 3600
+      },
+      {
+       "id": "deco-jungle-3",
+       "name": "Grand",
+       "desc": "Transformación selvática completa de ceremonia y cena.",
+       "price": null
+      }
+     ]
+    },
+    {
+     "id": "nocturnal",
+     "name": "Nocturno",
+     "desc": "Luz de velas, oscuros profundos y toques dorados.",
+     "image": "assets/nocturnal.jpg",
+     "tone": [
+      "#6b5a3c",
+      "#1d1a17"
+     ],
+     "packs": [
+      {
+       "id": "deco-noc-1",
+       "name": "Esencial",
+       "desc": "Velas y mantelería oscura en cada mesa.",
+       "price": 1600
+      },
+      {
+       "id": "deco-noc-2",
+       "name": "Signature",
+       "desc": "Detalles dorados, candelabros y un pasillo floral misterioso.",
+       "price": 3400
+      },
+      {
+       "id": "deco-noc-3",
+       "name": "Grand",
+       "desc": "Ceremonia y cena a la luz de las velas en negro y dorado.",
+       "price": 5800
+      }
+     ]
+    },
+    {
+     "id": "beach",
+     "name": "Playero",
+     "desc": "Lino claro, tonos de mar y aire descalzo.",
+     "image": "assets/beach.jpg",
+     "tone": [
+      "#f4ead8",
+      "#9cc3cf"
+     ],
+     "packs": [
+      {
+       "id": "deco-beach-1",
+       "name": "Esencial",
+       "desc": "Lino, conchas y flores en tonos pastel.",
+       "price": 1500
+      },
+      {
+       "id": "deco-beach-2",
+       "name": "Signature",
+       "desc": "Dosel con cortinas, farolillos y rincones lounge.",
+       "price": 3200
+      },
+      {
+       "id": "deco-beach-3",
+       "name": "Grand",
+       "desc": "Ambientación completa frente al mar, de la ceremonia a la pista.",
+       "price": 5500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "photo",
+   "name": "Foto y vídeo",
+   "provider": "lente-demo",
+   "packs": [
+    {
+     "id": "photo-6h",
+     "name": "Foto · 6 horas",
+     "desc": "Un fotógrafo, de la ceremonia al primer baile.",
+     "price": 1900,
+     "tone": [
+      "#e9dccb",
+      "#a38a6e"
+     ],
+     "image": "assets/fotos/foto-6h.jpg"
+    },
+    {
+     "id": "photo-film",
+     "name": "Foto + vídeo",
+     "desc": "Fotógrafo y un vídeo resumen de 3 minutos.",
+     "price": 3600,
+     "tone": [
+      "#d9cdbd",
+      "#7b6650"
+     ],
+     "image": "assets/fotos/foto-y-video.jpg"
+    },
+    {
+     "id": "photo-full",
+     "name": "La historia completa",
+     "desc": "Dos fotógrafos, vídeo y dron durante todo el fin de semana.",
+     "price": 5400,
+     "tone": [
+      "#cdbfae",
+      "#5d4b3a"
+     ],
+     "image": "assets/fotos/foto-historia-completa.jpg"
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "name": "Otros",
+   "type": "freetext",
+   "label": "¿Algo más que te gustaría añadir?",
+   "placeholder": "p. ej. un coche clásico para los novios, un rincón para niños, una banda de bienvenida…"
+  }
+ ]
+}

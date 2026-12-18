@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planifica tu fin de semana · DEMO prototipo para Spain4Weddings</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<meta name="bingbot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--cream:#faf6f1;--sand:#c9a27a;--sand-l:#efe3d6;--ink:#2b2622;--mute:#7d7268;--faint:#a39689;--line:#e2d6c9;--line2:#f0e7dd;--terra:#a8472a;--green-bg:#e6efe3;--green:#4a6b3f;--serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--cream);font-family:var(--sans);color:var(--ink);line-height:1.4;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+img{display:block}
+
+/* ---- demo band (sticky, always visible) ---- */
+.demo-band{position:sticky;top:0;z-index:60;background:var(--terra);color:#fff;text-align:center;padding:13px 24px;font-size:17px;line-height:1.35;box-shadow:0 2px 12px rgba(80,30,10,.25)}
+.demo-band strong{display:inline-block;background:#fff;color:var(--terra);letter-spacing:.14em;padding:3px 12px;border-radius:99px;margin-right:8px;font-size:15px}
+
+.page{width:100%;max-width:1280px;margin:0 auto;padding:0 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:46px;height:40px}
+.brand .wm{font-family:var(--serif);font-size:22px;letter-spacing:.3px;line-height:1.15}
+.brand .wm small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:var(--faint)}
+.pill-demo{font-size:12px;background:var(--sand-l);border-radius:99px;padding:6px 12px;color:#7a5a3c;white-space:nowrap}
+
+/* ---- step bar ---- */
+.steps{display:flex;gap:10px;align-items:center}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--faint);background:none;border:0;padding:4px 0}
+.st:disabled{cursor:default}
+.st b{width:26px;height:26px;border-radius:50%;border:1.5px solid #cdbfb0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;flex:none}
+.st.on{color:var(--ink)}.st.on b{background:var(--ink);color:#fff;border-color:var(--ink)}
+.st.ok{color:var(--faint)}.st.ok b{background:var(--sand);color:#fff;border-color:var(--sand)}
+.st:not(:disabled):not(.on):hover{color:var(--ink)}
+.steps .bar{flex:1;height:1.5px;background:var(--line);max-width:50px}
+
+/* ---- hero ---- */
+.hero{position:relative;margin:34px 0 26px}
+h1{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.15;margin-bottom:8px;padding-right:260px}
+.sub{color:var(--mute);font-size:17px;max-width:640px}
+.stamp{position:absolute;right:0;top:-4px;transform:rotate(-7deg);border:3px solid var(--terra);color:var(--terra);border-radius:14px;padding:8px 22px 6px;font-family:var(--serif);font-weight:700;font-size:32px;letter-spacing:.18em;text-align:center;background:rgba(168,71,42,.06);line-height:1.1}
+.stamp small{display:block;font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.18em;margin-top:5px}
+
+/* ---- layout ---- */
+.wrap{display:flex;gap:28px;align-items:flex-start;flex:1}
+.main{flex:1;min-width:0}
+.side{width:330px;flex:none;position:sticky;top:86px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 18px rgba(80,50,20,.07)}
+.side h3{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:14px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line2);color:#5a5047}
+.row span:last-child{color:var(--ink);text-align:right}
+.row .amt{white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px;font-size:15px}
+.tot b{font-family:var(--serif);font-size:34px;font-weight:400;text-align:right;line-height:1.1}
+.tot b small{display:block;font-family:var(--sans);font-size:12px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
+.note{font-size:12px;color:#9a8d80;margin-top:8px;line-height:1.45}
+.btn{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:15px;font-size:16px;margin-top:18px;transition:opacity .15s,transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.hint{font-size:12px;color:var(--terra);margin-top:8px;text-align:center;min-height:16px}
+.navrow{margin-top:30px;display:flex;align-items:center}
+.back{background:none;border:0;color:var(--mute);font-size:15px;padding:8px 0}
+.back:hover{color:var(--ink)}
+
+/* ---- cards ---- */
+.lab{font-size:13px;color:var(--faint);margin:0 0 10px}
+.lab.gap{margin-top:30px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;justify-content:flex-start;width:100%;text-align:left;padding:0;background:#fff;border:2px solid transparent;border-radius:18px;overflow:hidden;box-shadow:0 2px 14px rgba(80,50,20,.06);transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(80,50,20,.12)}
+.card.sel{border-color:var(--sand)}
+.img{position:relative;display:block;height:150px;overflow:hidden;flex:none}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.35),transparent 55%)}
+.img em{position:absolute;left:12px;bottom:10px;font-style:normal;font-size:12px;color:#fff;background:rgba(43,38,34,.55);padding:3px 10px;border-radius:99px;z-index:1}
+.cb{display:flex;flex-direction:column;flex:1;padding:16px}
+.cb .t{display:block;font-family:var(--serif);font-size:20px;margin-bottom:4px}
+.cb .d{display:block;font-size:14px;color:var(--mute);line-height:1.45;min-height:40px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;font-size:15px}
+.pr .amt{min-width:0}
+.pr .amt small{display:block;font-size:12px;color:var(--faint);line-height:1.3}
+.pill{font-size:13px;border:1.5px solid #cdbfb0;border-radius:99px;padding:6px 14px;white-space:nowrap;background:#fff}
+.sel .pill{background:var(--sand);border-color:var(--sand);color:#fff}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid #cdbfb0;border-radius:99px;padding:12px 22px;font-size:16px;background:#fff;text-align:left}
+.chip small{color:var(--faint);font-size:12px;margin-left:6px}
+.chip.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.sel small{color:#d9cdbf}
+.fieldrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.field{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 18px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:300px;max-width:100%}
+.field input{border:0;background:transparent;font:inherit;color:inherit;width:100%;min-width:0}
+.stepper{display:flex;align-items:center;gap:20px}
+.stepper button{width:48px;height:48px;border:1.5px solid #cdbfb0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:#fff;line-height:1;padding:0}
+.stepper button:hover{border-color:var(--ink)}
+.stepper input{font-family:var(--serif);font-size:44px;width:3.1ch;border:0;background:transparent;text-align:center;color:inherit;padding:0;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.stepper small{font-size:13px;color:var(--faint)}
+.fine{font-size:13px;color:var(--mute);margin-top:10px}
+.empty{background:#fff;border-radius:18px;padding:28px;color:var(--mute);box-shadow:0 2px 14px rgba(80,50,20,.06)}
+.empty b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink);margin-bottom:4px}
+.warn{background:#f8ebe2;border:1px solid #ecd3c0;color:#8a4a2c;border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:16px}
+
+/* ---- service tabs ---- */
+.cat{display:flex;gap:10px;margin-bottom:18px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.cat::-webkit-scrollbar{display:none}
+.tag{border-radius:99px;padding:10px 18px;font-size:15px;background:var(--sand-l);border:0;white-space:nowrap;flex:none}
+.tag.on{background:var(--ink);color:#fff}
+.tag.dn{background:var(--green-bg);color:var(--green)}
+.tag.on.dn{background:var(--ink);color:#fff}
+.linkbtn{background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;padding:12px 0 0}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:6px}
+.stylecard{display:block;text-align:left;padding:0;border:2px solid transparent;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(80,50,20,.06)}
+.stylecard.view{border-color:var(--ink)}
+.stylecard .img{height:120px}
+.stylecard .cb{padding:12px 14px}
+.stylecard .cb .t{font-size:18px;margin:0}
+.stylecard .cb .d{font-size:13px;min-height:0;margin-top:2px}
+.stylecard .got{position:absolute;top:10px;right:10px;background:var(--green-bg);color:var(--green);font-size:12px;border-radius:99px;padding:3px 10px;z-index:1}
+textarea{width:100%;min-height:150px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font:inherit;font-size:16px;color:inherit;resize:vertical}
+.tbq{display:inline-block;font-size:12px;background:var(--sand-l);color:#7a5a3c;border-radius:99px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+
+/* ---- summary list ---- */
+.list{background:#fff;border-radius:18px;padding:8px 24px;box-shadow:0 2px 14px rgba(80,50,20,.06)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line2);padding:16px 0}
+.item:last-child{border-bottom:0}
+.item:hover .ch{color:var(--ink)}
+.item .l b{font-weight:500;font-size:16px;display:block}
+.item .l span{font-size:13px;color:#9a8d80;display:block;margin-top:2px}
+.item .l .ot{white-space:pre-wrap;word-break:break-word}
+.item .r{text-align:right;font-size:16px;white-space:nowrap}
+.item .r .ch{display:block;font-size:12px;color:var(--faint);text-decoration:underline;margin-top:2px}
+.item .r .onreq{color:var(--terra)}
+
+/* ---- footer / mobile bar / modal ---- */
+.foot{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--mute);font-size:13px}
+.foot .brand{margin-bottom:12px}
+.foot .brand img{width:36px;height:31px}
+.foot .brand .wm{font-size:18px}
+.foot p{max-width:760px}
+.foot strong{color:var(--terra);letter-spacing:.06em}
+.bar-m{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;box-shadow:0 -4px 20px rgba(80,50,20,.14);padding:10px 20px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px}
+.bar-m div{line-height:1.15}
+.bar-m small{display:block;font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
+.bar-m b{font-family:var(--serif);font-weight:400;font-size:24px}
+.bar-m .btn{width:auto;margin:0;padding:14px 24px;flex:none}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(43,38,34,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal .box{background:#fff;border-radius:22px;max-width:480px;width:100%;padding:36px 32px 30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal .box h2{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:10px}
+.modal .box p{color:var(--mute);font-size:16px;line-height:1.5}
+.modal .box .small{font-size:13px;margin-top:14px;color:var(--terra)}
+.modal .btn{margin-top:22px}
+.err{padding:60px 0;font-size:18px}
+
+
+/* ---- transitions between steps / tabs ---- */
+@keyframes inFwd{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes inFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes inUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.a-fwd{animation:inFwd .45s cubic-bezier(.22,.8,.3,1) both}
+.a-back{animation:inBack .45s cubic-bezier(.22,.8,.3,1) both}
+.a-fade{animation:inFade .35s ease both}
+.a-fwd .grid>.card,.a-back .grid>.card,.a-fade .grid>.card,.a-fwd .styles>*,.a-fade .styles>*{animation:inUp .5s cubic-bezier(.22,.8,.3,1) both}
+.a-fwd .grid>*:nth-child(2),.a-back .grid>*:nth-child(2),.a-fade .grid>*:nth-child(2){animation-delay:.06s}
+.a-fwd .grid>*:nth-child(3),.a-back .grid>*:nth-child(3),.a-fade .grid>*:nth-child(3){animation-delay:.12s}
+.a-fwd .grid>*:nth-child(4),.a-back .grid>*:nth-child(4),.a-fade .grid>*:nth-child(4){animation-delay:.16s}
+.a-fwd .grid>*:nth-child(n+5),.a-back .grid>*:nth-child(n+5),.a-fade .grid>*:nth-child(n+5){animation-delay:.2s}
+.side .tot b.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.a-fwd,.a-back,.a-fade,.a-fwd *,.a-back *,.a-fade *{animation:none!important}}
+
+/* ---- responsive ---- */
+@media(max-width:960px){
+  .page{padding:0 28px}
+  .wrap{flex-direction:column;gap:30px;align-items:stretch}
+  .main{width:100%}
+  .side{width:100%;position:static}
+  .side .btn,.side .hint{display:none}
+  .bar-m{display:flex}
+  body{padding-bottom:84px}
+  h1{padding-right:0}
+  .stamp{position:static;display:inline-block;margin-top:18px;font-size:24px;transform:rotate(-4deg)}
+}
+@media(max-width:640px){
+  .demo-band{font-size:14px;padding:11px 16px}
+  .demo-band strong{display:block;width:fit-content;margin:0 auto 5px;font-size:14px}
+  .page{padding:0 20px}
+  .top{padding:16px 0}
+  .brand .wm{font-size:18px}.brand .wm small{display:none}
+  .pill-demo{display:none}
+  .steps{gap:6px}
+  .st span{display:none}.st.on span{display:inline;font-size:13px}
+  .steps .bar{max-width:none;min-width:10px}
+  .hero{margin:26px 0 22px}
+  h1{font-size:32px}
+  .sub{font-size:16px}
+  .grid,.styles{grid-template-columns:1fr}
+  .card.compact{flex-direction:row}
+  .card.compact .img{width:108px;height:auto;min-height:118px;flex:none}
+  .card.compact .cb{flex:1;min-width:0;padding:12px 14px}
+  .card.compact .cb .d{min-height:0}
+  .card.compact .cb .t{font-size:18px}
+  .card.compact .pr{padding-top:8px;flex-wrap:wrap}
+  .img{height:170px}
+  .stylecard{display:flex}.stylecard .img{width:108px;height:auto;min-height:90px;flex:none}
+  .stylecard .cb{flex:1}
+  .chip{padding:12px 18px;font-size:15px;width:100%}
+  .fieldrow{gap:14px}
+  .field{width:100%}
+  .list{padding:4px 18px}
+  .item{gap:12px}
+  .item .r{font-size:15px}
+  .tot b{font-size:30px}
+}
+@media(max-width:380px){ h1{font-size:28px} .bar-m .btn{padding:14px 18px} }
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo-band" role="note"><strong>DEMO / PROTOTIPO</strong> preparado para Spain4Weddings. Datos y precios de ejemplo, no es un presupuesto real.</div>
+<div class="page" id="head">
+  <header class="top">
+    <div class="brand"><img src="assets/logo.png" alt="Logo de Spain4Weddings"><div class="wm">Spain4Weddings<small>Planifica tu fin de semana</small></div></div>
+    <div class="pill-demo">Prototipo · datos de ejemplo</div>
+  </header>
+  <nav class="steps" id="steps" aria-label="Progreso"></nav>
+  <section class="hero" id="hero"></section>
+  <div class="wrap">
+    <main class="main" id="main"><p class="err">Cargando…</p></main>
+    <aside class="side" id="side" aria-label="Tu presupuesto"></aside>
+  </div>
+  <footer class="foot">
+    <div class="brand"><img src="assets/logo.png" alt="Logo de Spain4Weddings"><div class="wm">Spain4Weddings</div></div>
+    <p><strong>DEMO / PROTOTIPO</strong> preparado para Spain4Weddings. Datos y precios de ejemplo, no es un presupuesto real. Los nombres de espacios, proveedores y precios son inventados. Nada de lo que hagas aquí se envía a ningún sitio.</p>
+  </footer>
+</div>
+<div class="bar-m" id="barm"></div>
+<div id="modal"></div>
+
+<script src="data-fallback.js"></script>
+<script>
+(async function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let D;
+try{
+  try{
+    const r=await fetch('data.json',{cache:'no-cache'});
+    if(!r.ok) throw new Error(r.status);
+    D=await r.json();
+  }catch(e1){
+    if(!window.S4W_DATA) throw e1;      // abierto con doble clic (file://): usa la copia data-fallback.js
+    D=window.S4W_DATA;
+  }
+}catch(e){
+  $('main').innerHTML='<p class="err"><b>No se pudo cargar data.json.</b><br>Este prototipo debe abrirse desde un servidor web (no haciendo doble clic en el archivo).</p>';
+  $('side').style.display='none';
+  return;
+}
+
+/* ================= helpers ================= */
+const NB='\u00a0';
+const fmt=n=>new Intl.NumberFormat('de-DE').format(Math.round(n))+NB+'€';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DOW=['dom','lun','mar','mié','jue','vie','sáb'];
+const parseISO=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getMonth()===+m[2]-1?d:null};
+const toISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dLong=d=>`${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
+const grad=t=>{t=t||['#efe3d6','#d9c3a5'];return `linear-gradient(135deg,${t[0]},${t[1]})`};
+const L=D.limits;
+const clampGuests=n=>Math.min(L.maxGuests,Math.max(L.minGuests,Math.round((+n||L.defaultGuests)/1)));
+
+/* ================= state ================= */
+const KEY='s4w-demo-state-v1';
+const fresh=()=>({step:1,dest:null,date:D.defaults.date,guests:L.defaultGuests,format:D.defaults.format,venue:null,acc:'none',picks:{},cat:D.categories[0].id,style:'jungle',other:''});
+let S=fresh();
+try{
+  const saved=JSON.parse(sessionStorage.getItem(KEY)||'null');
+  if(saved&&typeof saved==='object') S=Object.assign(S,saved);
+}catch(e){}
+S.guests=clampGuests(S.guests);
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ================= model ================= */
+const destOf=()=>D.destinations.find(d=>d.id===S.dest)||null;
+function weddingDay(){
+  const d=parseISO(S.date); if(!d) return null;
+  if(S.format!=='weekend') return d;
+  const mondayBased=(d.getDay()+6)%7;           // Mon=0 … Sun=6
+  return addDays(d,5-mondayBased);              // the Saturday of that week
+}
+function dateText(){
+  const w=weddingDay(); if(!w) return '—';
+  if(S.format!=='weekend') return dLong(w);
+  const f=addDays(w,-1), u=addDays(w,1);
+  return f.getMonth()===u.getMonth()
+    ? `vie ${f.getDate()} – dom ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()}`
+    : `vie ${f.getDate()} ${MON[f.getMonth()]} – dom ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()}`;
+}
+function venuesAvail(){
+  const dest=destOf(), w=weddingDay(); if(!dest||!w) return [];
+  const iso=toISO(w);
+  return dest.venues.filter(v=>S.guests<=v.capacity.max && S.guests>=(v.capacity.min||0) && !(v.blockedDates||[]).includes(iso));
+}
+const venueOf=()=>venuesAvail().find(v=>v.id===S.venue)||null;
+const weekendCost=v=>v.weekendExtra!=null?v.weekendExtra:D.weekend.defaultCost;
+const nightsDays=()=>S.format==='weekend'?{nights:2,days:3}:{nights:1,days:1};
+
+function stayQuote(opt,v){
+  if(!opt||opt.id==='none') return null;
+  const {nights,days}=nightsDays(); const plural=nights>1?'noches':'noche';
+  if(opt.type==='venueRooms'){
+    if(v.onsiteRoomsPerNight==null) return {price:null,detail:'Habitaciones en el espacio'};
+    return {price:v.onsiteRoomsPerNight*nights,detail:`Habitaciones en el espacio · ${nights} ${plural}`};
+  }
+  if(opt.type==='hotelTransport'){
+    if(opt.perGuestPerNight==null||opt.transportPerDay==null) return {price:null,detail:'Hotel cercano + transporte'};
+    const n=Math.round(S.guests*D.accommodation.guestShare);
+    return {price:n*opt.perGuestPerNight*nights+opt.transportPerDay*days,detail:`Hotel cercano · ${n} invitados × ${nights} ${plural} + traslados`};
+  }
+  return {price:null,detail:opt.name};
+}
+function findPack(cat){
+  const id=S.picks[cat.id]; if(!id) return null;
+  if(cat.styles){for(const st of cat.styles){const p=st.packs.find(x=>x.id===id);if(p)return{pack:p,style:st}}return null}
+  if(cat.packs){const p=cat.packs.find(x=>x.id===id);return p?{pack:p}:null}
+  return null;
+}
+const packPrice=p=>p.perGuest!=null?p.perGuest*S.guests:(p.price!=null?p.price:null);
+
+function compute(){
+  const dest=destOf(), v=venueOf();
+  const out={lines:[],subtotal:0,coord:0,total:0,hasV:!!v,unpriced:false,from:dest?dest.from:null};
+  if(!v) return out;
+  const wk=S.format==='weekend', wc=wk?weekendCost(v):0;
+  out.lines.push({key:'venue',group:'Espacio y fin de semana',title:'Espacio y fin de semana',price:v.fee+wc,
+    parts:[{label:v.name,price:v.fee}].concat(wk?[{label:D.weekend.label,price:wc}]:[]),
+    detail:`${v.name} · ${dateText()} · ${S.guests} invitados`,step:2});
+  const opt=D.accommodation.options.find(o=>o.id===S.acc), q=stayQuote(opt,v);
+  if(q){out.lines.push({key:'stay',group:'Alojamiento',title:'Alojamiento',label:opt.name,price:q.price,detail:q.detail,step:2});}
+  D.categories.forEach(cat=>{
+    if(cat.type==='freetext'){
+      if(S.other.trim()) out.lines.push({key:'other',group:'Otros',title:'Otros',label:'Tus deseos',price:null,tbq:true,detail:S.other.trim(),step:3,cat:cat.id});
+      return;
+    }
+    const f=findPack(cat); if(!f) return;
+    const pv=D.providers[(f.style&&f.style.provider)||cat.provider];
+    out.lines.push({key:cat.id,group:cat.name,title:cat.name,label:(f.style?f.style.name+' · ':'')+f.pack.name,
+      price:packPrice(f.pack),detail:`${f.style?f.style.name+' · ':''}${f.pack.name}${pv?' · '+pv.name:''}${f.pack.perGuest!=null?` · ${fmt(f.pack.perGuest)} × ${S.guests} invitados`:''}`,step:3,cat:cat.id});
+  });
+  out.lines.forEach(l=>{if(l.price==null)out.unpriced=true;else out.subtotal+=l.price});
+  const c=D.coordination;
+  out.coord=out.subtotal>0?Math.round(out.subtotal*c.rate/c.roundTo)*c.roundTo:0;
+  out.total=out.subtotal+out.coord;
+  return out;
+}
+
+/* ================= navigation ================= */
+const step1Ok=()=>!!destOf()&&!!weddingDay()&&S.guests>=L.minGuests&&S.guests<=L.maxGuests;
+const canGo=k=>k===1||(k===2&&step1Ok())||(k>=3&&step1Ok()&&!!venueOf());
+function go(k,push){
+  if(!canGo(k)) return;
+  const kind=k>=S.step?'fwd':'back';
+  S.step=k; save();
+  if(push!==false) history.pushState({s:k},'','#step-'+k);
+  renderAll(kind);
+  const t=$('steps').getBoundingClientRect().top+window.scrollY-70;
+  window.scrollTo({top:Math.max(0,t),behavior:'auto'});
+}
+window.addEventListener('popstate',()=>{
+  const m=/step-(\d)/.exec(location.hash); const k=m?+m[1]:1;
+  const kind=k>=S.step?'fwd':'back';
+  S.step=canGo(k)?k:1; renderAll(kind);
+});
+const NEXT_LABEL={1:'Siguiente: elige tu espacio',2:'Siguiente: elige servicios',3:'Siguiente: resumen',4:'Enviar solicitud al equipo'};
+function nextHint(){
+  if(S.step===1){ if(!destOf())return 'Elige un destino para continuar'; if(!weddingDay())return 'Elige una fecha para continuar'; return ''; }
+  if(S.step===2&&!venueOf()) return 'Elige un espacio para continuar';
+  return '';
+}
+const nextOk=()=>S.step===4?true:canGo(S.step+1);
+
+/* ================= rendering ================= */
+const HERO={
+  1:['Diseña tu fin de semana de boda en 2 minutos','Elige un destino, una fecha y el número de invitados. Sin formularios, sin esperar a un primer presupuesto.'],
+  2:['Elige el lugar que te represente','Cada espacio muestra su capacidad, tarifas y normas, así la estimación es realista desde el principio.'],
+  3:['Elige un pack para cada servicio','Cada categoría tiene tres packs de proveedores asociados. Toca el que más te guste.'],
+  4:['Este es tu fin de semana de boda','Revisa todo. Cambia lo que quieras con un toque.']
+};
+function renderSteps(){
+  const names=['Destino y fecha','Espacio','Servicios','Resumen'];
+  $('steps').innerHTML=names.map((n,i)=>{
+    const k=i+1,cls=k===S.step?'on':(k<S.step?'ok':'');
+    return `<button type="button" class="st ${cls}" data-act="go" data-step="${k}" ${canGo(k)?'':'disabled'} ${k===S.step?'aria-current="step"':''}><b>${k<S.step?'✓':k}</b><span>${n}</span></button>`;
+  }).join('<i class="bar"></i>');
+}
+function renderHero(){
+  const h=HERO[S.step];
+  const stamp=(S.step===1||S.step===4)?'<div class="stamp" aria-label="Prototipo">PROTOTIPO<small>DATOS DE EJEMPLO · NO ES UN PRESUPUESTO</small></div>':'';
+  $('hero').innerHTML=`<h1>${h[0]}</h1><p class="sub">${h[1]}</p>${stamp}`;
+}
+
+function card(o){
+  const img=o.img?`<img src="${esc(o.img)}" alt="" loading="lazy" onerror="this.remove()" style="object-position:${o.pos||'50% 50%'}">`:'';
+  return `<button type="button" class="card${o.sel?' sel':''}${o.row?' compact':''}" data-act="${o.act}" ${o.attrs||''} aria-pressed="${o.sel?'true':'false'}">
+    <span class="img${o.img?'':' ph'}" style="background:${grad(o.tone)}">${img}${o.badge?`<em>${esc(o.badge)}</em>`:''}</span>
+    <span class="cb"><span class="t">${esc(o.title)}</span><span class="d">${esc(o.desc||'')}</span>
+    <span class="pr"><span class="amt">${o.price}${o.sub?`<small>${o.sub}</small>`:''}</span><span class="pill">${o.sel?'Elegido':(o.cta||'Elegir')}</span></span></span></button>`;
+}
+
+function mainStep1(){
+  const dests=D.destinations.map(d=>card({act:'dest',attrs:`data-id="${d.id}"`,sel:S.dest===d.id,row:true,tone:d.tone,img:d.image,title:d.name,desc:d.tagline,price:`desde ${fmt(d.from)}`})).join('');
+  const w=weddingDay(), isSat=parseISO(S.date)&&parseISO(S.date).getDay()===6;
+  const today=toISO(new Date());
+  const sd=parseISO(S.date);
+  const hint=sd?`<p class="fine">${dLong(sd)}${S.format==='weekend'&&w&&!isSat?` · tu fin de semana se organiza en torno al sábado ${dLong(w).slice(4)}`:''}</p>`:'';
+  return `<div class="lab">¿Dónde sueñas con casarte?</div>
+  <div class="grid">${dests}</div>
+  <div class="lab gap">¿Cuándo y cuántos invitados?</div>
+  <div class="fieldrow">
+    <label class="field"><input type="date" id="date" value="${esc(S.date)}" min="${today}" aria-label="Fecha de la boda" required></label>
+    <div class="stepper"><button type="button" data-act="guests" data-d="-1" aria-label="Menos invitados">−</button><input id="guests" type="number" inputmode="numeric" min="${L.minGuests}" max="${L.maxGuests}" value="${S.guests}" aria-label="Número de invitados"><button type="button" data-act="guests" data-d="1" aria-label="Más invitados">+</button><small>invitados</small></div>
+  </div>${hint}
+  <div class="lab gap">¿Qué tipo de celebración?</div>
+  ${formatChips(false)}`;
+}
+function formatChips(withPrice){
+  const v=withPrice?venueOf():null;
+  const wcTxt=v?`<small>+${fmt(weekendCost(v))}</small>`:'';
+  return `<div class="chips">
+    <button type="button" class="chip${S.format==='day'?' sel':''}" data-act="format" data-id="day">Solo el día de la boda</button>
+    <button type="button" class="chip${S.format==='weekend'?' sel':''}" data-act="format" data-id="weekend">Vie bienvenida + Sáb boda + Dom despedida${wcTxt}</button>
+  </div>`;
+}
+
+function mainStep2(){
+  const dest=destOf(), list=venuesAvail(), v=venueOf();
+  let html='';
+  if(S.venue&&!v&&list.length) html+=`<div class="warn">Tu espacio anterior no está disponible con estos datos. Elige otro, por favor.</div>`;
+  html+=`<div class="lab">Espacios disponibles en tu fecha${dest?` · ${esc(dest.name)}`:''}</div>`;
+  if(!list.length){
+    html+=`<div class="empty"><b>No hay espacios con estos datos</b>Ningún espacio en ${esc(dest?dest.name:'este destino')} admite ${S.guests} invitados el ${esc(dateText())}. Prueba otra fecha, menos invitados u otro destino.</div>`;
+  }else{
+    html+=`<div class="grid">`+list.map(x=>{
+      const priceTxt=`${fmt(x.fee)} espacio`;
+      return card({act:'venue',attrs:`data-id="${x.id}"`,sel:S.venue===x.id,row:true,tone:x.tone,img:x.image,title:x.name,desc:x.desc,badge:`Hasta ${x.capacity.max} invitados`,price:priceTxt});
+    }).join('')+`</div>`;
+  }
+  html+=`<div class="lab gap">Formato del fin de semana</div>${formatChips(true)}`;
+  if(v){
+    html+=`<div class="lab gap">¿Dónde se alojarán tus invitados?</div><div class="grid">`+D.accommodation.options.map(o=>{
+      const q=stayQuote(o,v);
+      const price=!q?'No incluido':(q.price==null?'Bajo consulta':'+'+fmt(q.price));
+      return card({act:'acc',attrs:`data-id="${o.id}"`,sel:S.acc===o.id,row:true,tone:o.tone,img:o.image,pos:o.pos,title:o.name,desc:o.desc,price,sub:q&&q.price!=null&&o.type==='hotelTransport'?esc(D.accommodation.guestShareNote):''});
+    }).join('')+`</div>`;
+  }
+  return html;
+}
+
+function mainStep3(){
+  const tabs=D.categories.map(c=>{
+    const done=c.type==='freetext'?!!S.other.trim():!!findPack(c);
+    return `<button type="button" class="tag${c.id===S.cat?' on':''}${done?' dn':''}" data-act="cat" data-id="${c.id}" ${c.id===S.cat?'aria-current="true"':''}>${done?'✓ ':''}${esc(c.name)}</button>`;
+  }).join('');
+  const cat=D.categories.find(c=>c.id===S.cat)||D.categories[0];
+  let body='';
+  if(cat.type==='freetext'){
+    body=`<div class="lab">${esc(cat.name)} <span class="tbq">A presupuestar</span></div>
+    <label class="lab" for="other" style="color:var(--ink);font-size:16px;display:block;margin-bottom:10px">${esc(cat.label)}</label>
+    <textarea id="other" maxlength="800" placeholder="${esc(cat.placeholder)}">${esc(S.other)}</textarea>
+    <p class="fine">Esto no tiene precio: nuestro equipo lo presupuestará contigo.</p>`;
+  }else{
+    const prov=D.providers[cat.provider];
+    const mk=(p,tone,sty)=>{
+      const pr=packPrice(p);
+      const price=pr==null?'Bajo consulta':fmt(pr);
+      const sub=p.perGuest!=null?`${fmt(p.perGuest)} por invitado`:'';
+      return card({act:'pack',attrs:`data-id="${p.id}"`,sel:S.picks[cat.id]===p.id,tone:p.tone||tone,img:p.image,pos:p.pos,title:p.name,desc:p.desc,price,sub});
+    };
+    if(cat.styles){
+      const view=cat.styles.find(s=>s.id===S.style)||cat.styles[0];
+      const chosen=findPack(cat);
+      body=`<div class="lab">${esc(cat.name)} · proveedor asociado: ${esc(prov.name)}</div>
+      <div class="styles">`+cat.styles.map(s=>`<button type="button" class="stylecard${s.id===view.id?' view':''}" data-act="style" data-id="${s.id}" aria-pressed="${s.id===view.id}">
+        <span class="img" style="background:${grad(s.tone)}"><img src="${esc(s.image)}" alt="" loading="lazy" onerror="this.remove()">${chosen&&chosen.style.id===s.id?'<span class="got">✓ elegido</span>':''}</span>
+        <span class="cb"><span class="t">${esc(s.name)}</span><span class="d">${esc(s.desc)}</span></span></button>`).join('')+`</div>
+      <div class="lab gap">${esc(view.name)} · tres niveles</div>
+      <div class="grid">${view.packs.map(p=>mk(p,view.tone)).join('')}</div>`;
+    }else{
+      body=`<div class="lab">${esc(cat.name)} · proveedor asociado: ${esc(prov.name)}</div><div class="grid">${cat.packs.map(p=>mk(p)).join('')}</div>`;
+    }
+    if(findPack(cat)) body+=`<button type="button" class="linkbtn" data-act="clear">Quitar mi elección de ${esc(cat.name.toLowerCase())}</button>`;
+  }
+  return `<div class="cat" id="tabs" role="tablist">${tabs}</div>${body}`;
+}
+
+function mainStep4(){
+  const c=compute(), dest=destOf();
+  const rows=[`<button type="button" class="item" data-act="go" data-step="1"><span class="l"><b>${esc(dest?dest.name:'')}</b><span>${esc(dateText())} · ${S.guests} invitados</span></span><span class="r"><span class="ch">Cambiar</span></span></button>`];
+  c.lines.forEach(l=>{
+    const priceHtml=l.price!=null?fmt(l.price):`<span class="onreq">${l.tbq?'A presupuestar':'Bajo consulta'}</span>`;
+    const sub=l.key==='venue'||l.key==='other'?l.detail:l.detail;
+    rows.push(`<button type="button" class="item" data-act="edit" data-step="${l.step}" ${l.cat?`data-cat="${l.cat}"`:''}>
+      <span class="l"><b>${esc(l.title)}</b><span class="${l.key==='other'?'ot':''}">${esc(sub)}</span></span>
+      <span class="r">${priceHtml}<span class="ch">Cambiar</span></span></button>`);
+  });
+  const none=D.categories.filter(cat=>cat.type!=='freetext'&&!findPack(cat)).map(c=>c.name);
+  return `<div class="list">${rows.join('')}</div>${none.length?`<p class="fine">No añadidos: ${esc(none.join(', '))}. Puedes añadirlos cuando quieras.</p>`:''}`;
+}
+
+function renderMain(){
+  const fn={1:mainStep1,2:mainStep2,3:mainStep3,4:mainStep4}[S.step];
+  let html=fn();
+  if(S.step>1) html+=`<div class="navrow"><button type="button" class="back" data-act="back">← Atrás</button>${S.step===4?'<button type="button" class="back" data-act="restart" style="margin-left:auto">Empezar de nuevo</button>':''}</div>`;
+  $('main').innerHTML=html;
+  if(S.step===3){const t=$('tabs'),a=t&&t.querySelector('.on');if(a)t.scrollLeft=Math.max(0,a.offsetLeft-20)}
+}
+
+function renderSide(){
+  const c=compute(), dest=destOf();
+  let rows='';
+  const R=(a,b,cls)=>`<div class="row"><span>${a}</span><span class="${cls||''}">${b}</span></div>`;
+  if(S.step<4){
+    if(dest) rows+=R('Destino',esc(dest.name));
+    if(weddingDay()) rows+=R('Fecha',esc(dateText()));
+    rows+=R('Invitados',S.guests);
+  }
+  if(c.hasV){
+    if(S.step<4){
+      c.lines.forEach(l=>{
+        if(l.parts) l.parts.forEach(p=>rows+=R(esc(p.label),fmt(p.price),'amt'));
+        else rows+=R(esc(l.group+(l.label?' · '+l.label:'')),l.price!=null?fmt(l.price):(l.tbq?'A presupuestar':'Bajo consulta'),'amt');
+      });
+      rows+=R(esc(D.coordination.label),fmt(c.coord),'amt');
+    }else{
+      rows+=R('Subtotal',fmt(c.subtotal),'amt')+R(esc(D.coordination.label),fmt(c.coord),'amt');
+    }
+  }
+  let totTxt;
+  if(c.hasV) totTxt=fmt(c.total);
+  else if(dest) totTxt=`<small>desde</small>${fmt(dest.from)}+`;
+  else totTxt='—';
+  const extra=c.hasV&&c.unpriced?`<div class="note">Los elementos marcados “Bajo consulta” o “A presupuestar” no están incluidos en el total.</div>`:'';
+  const hint=nextHint();
+  $('side').innerHTML=`<h3>Tu presupuesto</h3>${rows}
+    <div class="tot"><span>Total estimado</span><b>${totTxt}</b></div>
+    <div class="note">Estimación orientativa. Nuestro equipo la valida contigo.</div>${extra}
+    <button type="button" class="btn" data-act="next" ${nextOk()?'':'disabled'}>${NEXT_LABEL[S.step]}</button>
+    <div class="hint">${hint}</div>`;
+  $('barm').innerHTML=`<div><small>Total estimado</small><b>${c.hasV?fmt(c.total):(dest?'desde '+fmt(dest.from)+'+':'—')}</b></div>
+    <button type="button" class="btn" data-act="next" ${nextOk()?'':'disabled'}>${S.step===4?'Enviar solicitud':'Siguiente'}</button>`;
+}
+
+function animate(kind,onlyMain){
+  if(!kind) return;
+  (onlyMain?['main']:['hero','main']).forEach(id=>{const el=$(id);el.classList.remove('a-fwd','a-back','a-fade');void el.offsetWidth;el.classList.add('a-'+kind);
+    setTimeout(()=>el.classList.remove('a-'+kind),900)});
+}
+function renderAll(kind){renderSteps();renderHero();renderMain();renderSide();animate(kind)}
+
+function showModal(){
+  $('modal').innerHTML=`<div class="modal" data-act="closemodal"><div class="box" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">¡Gracias!</h2><p>En la versión real, nuestro equipo lo validaría y te respondería en 48 h.</p>
+    <p class="small"><strong>DEMO / PROTOTIPO:</strong> no se ha enviado nada.</p>
+    <button type="button" class="btn" data-act="closemodal" id="mclose">Volver a mi plan</button></div></div>`;
+  $('mclose').focus();
+}
+const closeModal=()=>{$('modal').innerHTML=''};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ================= events ================= */
+function setGuests(n){S.guests=clampGuests(n);save();renderAll()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  const a=t.dataset.act, id=t.dataset.id;
+  if(a==='closemodal'){ if(e.target===t||t.tagName==='BUTTON') closeModal(); return; }
+  if(a==='go'){go(+t.dataset.step);return}
+  if(a==='back'){go(S.step-1);return}
+  if(a==='restart'){ if(confirm('¿Empezar de nuevo? Se borrarán tus elecciones.')){S=fresh();save();S.step=1;history.pushState({s:1},'','#step-1');renderAll('back');window.scrollTo(0,0)} return }
+  if(a==='next'){ if(S.step===4) showModal(); else go(S.step+1); return }
+  if(a==='edit'){ if(t.dataset.cat) S.cat=t.dataset.cat; go(+t.dataset.step); return }
+  if(a==='dest'){ if(S.dest!==id){S.dest=id;} save();renderAll();return }
+  if(a==='guests'){ setGuests(S.guests+(+t.dataset.d)*L.step); return }
+  if(a==='format'){ S.format=id;save();renderAll();return }
+  if(a==='venue'){ S.venue=id;save();renderAll();return }
+  if(a==='acc'){ S.acc=id;save();renderAll();return }
+  if(a==='cat'){ S.cat=id;save();renderMain();animate('fade',true);return }
+  if(a==='style'){ S.style=id;save();renderMain();animate('fade',true);return }
+  if(a==='pack'){
+    const cat=D.categories.find(c=>c.id===S.cat);
+    S.picks[cat.id]=S.picks[cat.id]===id?null:id; save();renderAll();return;
+  }
+  if(a==='clear'){ S.picks[S.cat]=null;save();renderAll();return }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='date'){ S.date=e.target.value;save();renderAll();}
+  if(e.target.id==='guests'){ setGuests(e.target.value); }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='other'){ S.other=e.target.value;save();renderSide();renderSteps(); const tg=document.querySelector('#tabs .tag[data-id="other"]'); if(tg){const d=!!S.other.trim();tg.classList.toggle('dn',d);tg.textContent=(d?'✓ ':'')+'Otros'} }
+});
+
+/* ================= boot ================= */
+const m=/step-(\d)/.exec(location.hash);
+if(m) S.step=+m[1];
+if(!canGo(S.step)) S.step=1;
+history.replaceState({s:S.step},'','#step-'+S.step);
+renderAll();
+})();
+</script>
+</body>
+</html>
